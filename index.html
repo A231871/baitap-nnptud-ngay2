@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Management</title>
+    <style>
+        /* CSS: Gạch ngang và làm mờ các dòng bị xoá mềm */
+        .deleted-row {
+            text-decoration: line-through;
+            color: #999;
+            background-color: #f2f2f2;
+        }
+        /* CSS layout cơ bản */
+        .container { display: flex; gap: 30px; padding: 20px;}
+        .section { flex: 1; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        input[type="submit"] { cursor: pointer; }
+    </style>
+    <script src="main.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- POSTS SECTION -->
+        <div class="section">
+            <h2>POSTS</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>TITLE</th>
+                        <th>VIEWS</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+                <tbody id="body_table">
+                   <!-- Data Posts loads here -->
+                </tbody>
+            </table>
+            <div style="margin-top: 15px; border-top: 2px solid #333; padding-top: 10px;">
+                <h3>Post Form</h3>
+                <input type="text" id="id_txt" placeholder="ID (Empty = Auto)"/>
+                <input type="text" id="title_txt" placeholder="Title"/>
+                <input type="text" id="view_txt" placeholder="Views"/>
+                <input type="submit" value="Save Post" onclick="Save()">
+            </div>
+        </div>
+
+        <!-- COMMENTS SECTION -->
+        <div class="section">
+            <h2>COMMENTS</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>TEXT</th>
+                        <th>POST ID</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+                <tbody id="body_table_comments">
+                   <!-- Data Comments loads here -->
+                </tbody>
+            </table>
+            <div style="margin-top: 15px; border-top: 2px solid #333; padding-top: 10px;">
+                <h3>Comment Form</h3>
+                <input type="text" id="c_id_txt" placeholder="ID (Empty = Auto)"/>
+                <input type="text" id="c_text_txt" placeholder="Comment Text"/>
+                <input type="text" id="c_postid_txt" placeholder="Post ID"/>
+                <input type="submit" value="Save Comment" onclick="SaveComment()">
+            </div>
+        </div>
+    </div>
+</body>
+</html>
